@@ -6,6 +6,23 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-30
+
+### Added
+
+- The `earnie_bulk_triage` MCP tool resolves up to 1000 findings of one project with one decision
+  and reason in a single call, for example every snippet match of the project's own repository
+  marked original. It is all or nothing and names the finding that stopped it; `dry_run` reports
+  how many it would resolve and changes nothing. Needs a key with `findings:write`, like
+  `earnie_triage_finding`. Comes from the server: no CLI release is needed to use it.
+
+### Fixed
+
+- `earnie scan path` no longer stalls at "Receiving files" with `502 Bad Gateway [ingest_stalled]`
+  on a folder with several large files, such as AI model weights. A file larger than 16 MiB now
+  uploads on its own, with no other upload running beside it; smaller files still upload four
+  batches at a time.
+
 ## [0.11.0] - 2026-11-25
 
 ### Added
