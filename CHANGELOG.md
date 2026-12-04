@@ -6,6 +6,25 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-04
+
+### Fixed
+
+- `earnie mcp setup`, `earnie mcp uninstall` and `earnie mcp doctor` follow `CLAUDE_CONFIG_DIR` and
+  `CODEX_HOME`, as Claude Code and Codex do. With `CLAUDE_CONFIG_DIR` set, the MCP server goes into
+  `$CLAUDE_CONFIG_DIR/.claude.json` and the user-level hooks into `$CLAUDE_CONFIG_DIR/settings.json`,
+  not `~/.claude.json` and `~/.claude/settings.json`, which that Claude Code never reads; with
+  `CODEX_HOME` set, `config.toml` and `hooks.json` go into it instead of `~/.codex`. Doctor names the
+  directory it inspected and the variable that chose it (`user_directory` in `--json`). Detection also
+  finds a Claude Code or Codex configured only there. Run `earnie mcp setup` again after updating.
+- An earlier CLI wrote `~/.claude.json`, `~/.claude/settings.json` and `~/.codex` even with those
+  variables set, so that Earnie entry can still hold your API key. `earnie mcp uninstall --global` now
+  removes Earnie's entry and hooks from those home files as well (never another server), and lists each
+  file it cleaned. `earnie mcp doctor` reports such an entry as a problem (`legacy` in `--json`) without
+  printing the key, and `earnie mcp setup` warns about it and leaves it in place, since a client started
+  without the variable still reads it. To remove it, run `earnie mcp uninstall --global` and then
+  `earnie mcp setup --global` again.
+
 ## [0.13.0] - 2026-12-04
 
 ### Added
