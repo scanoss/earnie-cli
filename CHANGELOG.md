@@ -6,6 +6,82 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-04
+
+### Added
+
+- The bulk import routes take a list of repositories (`repositories`, exclusive with `name_pattern`)
+  and one scan choice for the whole batch (`scanners`, `enrichments`, `fetch_lfs_models`), applied
+  to each repository's first scan. A named repository the connection does not list is recorded as
+  failed with `repo_not_accessible`. The CLI's generated client carries the new request fields; this
+  is a server change, so no new CLI release is needed to use it.
+- The generated client's `bulk-resolve-preview` models carry the new `finding_ids` request field and
+  the `alternative_count`, `alternative_components` and `alternatives` response fields: a preview of
+  `confirm_match` lists the other candidates of the same files that the confirmation also resolves.
+  No CLI command uses them, so no new CLI release is needed.
+
+### Changed
+
+- `earnie mcp doctor` now also reports the user-level hooks (`~/.claude/settings.json`,
+  `~/.codex/hooks.json`) without `--global`. On an install that predates them, or after
+  `--no-hooks`, it warns that agent sessions get no Earnie project and names
+  `earnie mcp setup --client <client> --global --hooks`. The warning does not change the exit code.
+- `earnie mcp setup` is global by default: run it once and every Claude Code or Codex session, in
+  any folder, worktree or repository, knows its Earnie project and policies. It writes the
+  user-level MCP server entry and project-less user-level hooks (`~/.claude/settings.json`,
+  `~/.codex/hooks.json`); nothing goes into the repository. At session start the hook finds the
+  checkout's project (`--project`, a committed Earnie policy block, then the Git remote matched to
+  exactly one project you can see) and gives the agent one line naming the project to pass to
+  every Earnie tool, followed by the project's policy rules. For these hooks `EARNIE_PROJECT` only
+  breaks a tie: it picks the project when the Git remote matches several. It never binds a
+  checkout on its own and never overrides a committed block or a remote that matches one project,
+  so an `EARNIE_PROJECT` exported in your shell profile never sends a repository's session context
+  or changes to another project; when it disagrees, the session start says
+  `EARNIE_PROJECT=x ignored: this checkout is the Earnie project y` on stderr. `earnie mcp review`,
+  which you run yourself, still uses it first, anywhere. Hooks committed with `--repo` pin their
+  project. A checkout that matches no project, or several without `EARNIE_PROJECT`, gets nothing
+  and the session is never blocked;
+  that answer is remembered for an hour, so a session start in an unrelated repository asks the
+  server at most once an hour.
+  The end-of-turn review resolves the project the same way and stays silent outside a bound
+  checkout. Setup installs the user-level hooks the first time it configures a client; a later
+  plain `earnie mcp setup` keeps them on or off as they are, so `--no-hooks` lasts until
+  `--hooks`. An install from an earlier release keeps no user-level hooks, and
+  `earnie mcp doctor --global` points to `earnie mcp setup --hooks`.
+  **Breaking:** committing a project's policy block and hooks into a repository now needs
+  `earnie mcp setup --repo` (or `--project <id>`); plain `earnie mcp setup` no longer writes
+  `CLAUDE.md`, `AGENTS.md` or repository hooks. `earnie mcp uninstall` follows the same rule:
+  plain removes the user-level entries and hooks, `--repo` removes the repository's. Cursor keeps
+  repository hooks only. Codex asks you to trust the new hooks with `/hooks`.
+- `earnie vulnerabilities list` marks a CVE on a component whose version could not be resolved
+  (a version range with no lockfile) as `unconfirmed: version unresolved`. The CVE was matched on
+  the package name alone and may not apply, so the `Counts` line leaves it out and a new
+  `Unconfirmed` line counts it. The JSON document carries `version_unresolved` on each row and
+  `unconfirmed` beside `counts`. `--status unconfirmed` lists only those CVEs, and the five
+  statuses leave them out.
+- `earnie vulnerabilities list` also marks a CVE as `unconfirmed: likely past its fix` when
+  every source that reports it lists a fixed version and the component's version is at or past
+  every one of them, on the release line of the highest one (its fields up to the first non-zero
+  one: 2 for 2.20.0, 0.3 for 0.3.1), such as requests 2.34.2 for a CVE fixed in 2.20.0. A source
+  with no fix, or a newer release line (3.2 past a fix in 1.5, 0.6.0 past a fix in 0.3.1), keeps
+  the CVE confirmed. Only purely numeric versions compare. Like a
+  version-unresolved CVE, it is counted on the `Unconfirmed` line, not in `Counts`, and
+  `--status unconfirmed` lists it. The JSON document carries `past_fixed_version` on each row. The
+  server decides it, so the counts and the `--status` filter change without a new CLI release; the
+  row label needs one.
+
+### Fixed
+
+- The user-level session-start hook binds a checkout whose `CLAUDE.md` is a symbolic link to
+  `AGENTS.md`. It used to stop at the link and leave the session with no Earnie project; it now
+  skips a file it may not read and goes on to the next instructions file and the Git remote.
+- `earnie scan` no longer answers `Gate: error` ("the evidence it reads is missing") on every scan of a server
+  that runs Remediation Intelligence with a SCANOSS API key that does not include it, or against a SCANOSS API
+  that does not serve it. A policy that reads only Remediation Intelligence fields, such as
+  `block-malware-components`, now reports `not_applicable` and does not decide the gate, and the scan's
+  `remediation` stage reads `skipped` with the reason. An outage of the API still fails the gate closed. This is a
+  server change; no new CLI release is needed.
+
 ## [0.12.0] - 2026-11-30
 
 ### Added
@@ -15,6 +91,13 @@ its release notes.
   marked original. It is all or nothing and names the finding that stopped it; `dry_run` reports
   how many it would resolve and changes nothing. Needs a key with `findings:write`, like
   `earnie_triage_finding`. Comes from the server: no CLI release is needed to use it.
+
+### Changed
+
+- `earnie policy try` and `earnie policy list` report a policy over the findings of its domain only:
+  an `oss` policy runs on OSS and dependency findings, a `crypto` policy on crypto findings, an `ai`
+  policy on AI findings. A draft that matched a crypto or AI finding through its package's licence or
+  vulnerability no longer counts it. This is a server change; no new CLI release is needed.
 
 ### Fixed
 
