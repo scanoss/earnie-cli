@@ -6,6 +6,49 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-11
+
+### Added
+
+- `earnie policy baseline --distribution <internal|saas|on_prem|library>` proposes the policies a Project should start with, each
+  tried on the Project's latest findings (what it would block, warn on or ask approval for, and whether the Project already has
+  an equivalent enabled policy), and lists the templates it left out with a reason. `--framework <slug>` adds a regulatory set.
+  `--apply` creates the proposal's policies enabled and attached, reusing equivalent ones; `--exclude <key>` leaves a member out.
+  `--format json` prints the `policy_baseline` document. Needs `policies:read` and `findings:read`, and `policies:write` with `--apply`.
+  Servers without the baseline routes answer as a server that is too old.
+
+### Changed
+
+- The API client models read the organization's custom license catalogue (`/v1/custom-licenses`):
+  each license's `LicenseRef-*` id, name, link, category, whether it is copyleft, who wrote it and
+  whether it is archived, and its text on a single read. No command lists or sends them yet.
+- The API client models read the vulnerability list's `group=component` mode: the `group` parameter and
+  the `groups` it returns (each component version's advisory count, worst severity, reachable count and
+  the version that fixes every advisory). The `earnie_list_vulnerabilities` MCP tool takes `group` too.
+  No command sends it yet.
+- The API client models read a project's distribution license (`/v1/projects/{projectId}/distribution-license`)
+  and the OSADL compatibility lists and verdict on a license of the Licenses rail. No command prints them yet.
+- The API client models read the new crypto finding fields: each classification profile's verdict
+  (`classifications`), the curve Earnie derives from an algorithm name (`derived_elliptic_curve`), the
+  named DH group (`dh_group`) and the PQC dataset release that judged them. No command prints them yet.
+- The API client models read vulnerability reachability, on deployments that turn it on: each
+  vulnerability row's verdict (`reachability`), the list's `counts_by_reachability`, and the
+  `reachability` list parameter and the `reachability` sort key. No command prints or sends them yet.
+- The API client models read each vulnerability reachability call chain's evidence, on scans whose
+  analysis gave it: the chain's `root_kind`, and on each frame the outgoing call's line, arguments and
+  the advisory's conditions judged on it (`call_site_line`, `parameters`, `argument_expression`,
+  `resolved_value`, `conditions`), and the source around it (`excerpt`, or `excerpt_unavailable`). No
+  command prints them yet.
+- The API client models read the vulnerability list's `reachability_summary` (each verdict split by
+  severity and status, and the rows without a verdict by why) and the `pending` value of the list's
+  `status` filter (not decided or under investigation). No command prints or sends them yet.
+- The API client models read a reachability analysis still in progress: the `pending` reason with the
+  job `attempt` on each verdict, and the summary's `pending_attempt`. No command prints them yet.
+- A vulnerability row now carries `summary`, the advisory's short description, on the list endpoint and in
+  the `earnie_list_vulnerabilities` MCP tool. It is absent when no advisory source gave one.
+- The API client models the vulnerabilities list's `sort` (`cve`, `component`, `severity`, `epss`,
+  `updated`) and `dir` (`asc`, `desc`) parameters. No command passes them yet.
+
 ## [0.13.1] - 2026-12-04
 
 ### Fixed
