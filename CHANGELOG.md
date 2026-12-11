@@ -6,6 +6,20 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-11
+
+### Added
+
+- `earnie custom-licenses list|show|create|update|archive|restore` manages the organization's custom
+  license catalogue (`LicenseRef-*` ids): `show` prints a license's text, `create` and `update` read it
+  from `--text-file <path>` or `-` for standard input, and `update --url ""` removes the link. Reading
+  needs `scans:read`; changing needs `scanconfig:write` on a key that is not restricted to projects.
+- `earnie licenses list` prints a Project's components with their licenses and the component id, and
+  `earnie licenses conclude --component <id|purl@version> <spdx-id|LicenseRef-...>` concludes a
+  component's license (`--clear` removes it). A `LicenseRef-*` that is archived or not in the catalogue
+  exits 8 with `custom_license_unavailable`. Concluding needs `findings:write`; a purl also needs
+  `scans:read` to find the id.
+
 ## [0.14.0] - 2026-12-11
 
 ### Added
