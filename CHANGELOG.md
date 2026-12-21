@@ -6,6 +6,14 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-21
+
+### Changed
+
+- On updated servers, `earnie check`, `earnie findings` and `earnie fixes` no longer list the versions a Go project's
+  `go.sum` holds only because Go looked at them while it selected versions. A Go project can show fewer dependency
+  findings after its next scan. No CLI change.
+
 ## [0.16.1] - 2026-12-21
 
 ### Changed
