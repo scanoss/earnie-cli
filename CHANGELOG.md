@@ -6,6 +6,14 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-21
+
+### Changed
+
+- On updated servers, a package whose fix plan reads `not_run` (in `earnie fixes plan --json`) gets a Remediation
+  Intelligence answer within hours, without a new scan or waiting for the daily refresh. The client model's description of
+  `not_run` now says Earnie holds no SCANOSS answer for the package version yet. No CLI change.
+
 ## [0.16.0] - 2026-12-21
 
 ### Changed
@@ -17,6 +25,8 @@ its release notes.
 - Updated servers open a draft for `earnie fixes open-pr` when added package versions introduce advisory matches or the comparison is incomplete.
 
 - On updated servers, `earnie fixes open-pr` checks the resolved versions before pushing. A mismatch fails the request. An incomplete dependency tree produces a draft with manual checks in the description.
+
+- The CLI tests now build the binary with workspace mode disabled and can check fix plans without a Git remote.
 
 ### Added
 
