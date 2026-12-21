@@ -6,6 +6,116 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-21
+
+### Changed
+
+- On updated servers, a scan or SBOM import that does not name its enrichments also runs `remediation`, as
+  remediation is now one of the default enrichments. A server with no key for Remediation Intelligence skips the
+  stage. No CLI change.
+
+- Updated servers open a draft for `earnie fixes open-pr` when added package versions introduce advisory matches or the comparison is incomplete.
+
+- On updated servers, `earnie fixes open-pr` checks the resolved versions before pushing. A mismatch fails the request. An incomplete dependency tree produces a draft with manual checks in the description.
+
+### Added
+
+- On updated servers, `earnie fixes plan` adds a Validation column when some package has one: the verdict
+  (`verified`, `needs review` or `blocked`) of the latest validated patch on the plan's scan that changed the
+  package, whoever asked for it. `--json` carries it as `validation` on each item, with its id, how many packages
+  the patch changed, who asked and when it finished. A plan nobody validated prints as before.
+
+- `earnie fixes validate` asks Earnie to check the fix patch of the chosen packages without opening a pull or
+  merge request: choose them as `earnie fixes patch` does (`--package purl@version`, repeatable, or `--group`).
+  The command sends the patch's scan and SHA-256, waits for the verdict and exits by it: `verified` 0,
+  `blocked` 1 (with why), `needs_review` 2 (what did not resolve, skipped packages, added advisories), and 3
+  with `validation_failed` when no verdict could be reached. `--scan-id` with `--patch-sha256` validates the exact
+  patch you reviewed, and `earnie fixes patch` now prints both on stderr; `--no-wait` returns once it is queued and `--timeout` bounds the wait. It prints a request
+  id (or takes `--request-id`) so a retry reads the same validation. Needs the `fixes:write` permission and a
+  server with fix validation. `--json` carries it under `fix_validation`.
+- `earnie fixes validation <id>` reads a validation's state and evidence, and `--wait` waits for its verdict.
+- On updated servers, `earnie fixes patch` says on stderr when the patch cannot be validated there (its scan read no
+  repository revision Earnie can check out, or no sandbox runs validations), and `--json` carries `patch_sha256` and
+  `can_validate` in `fix_patch`.
+- On updated servers, `earnie fixes patch` names the latest validation of that exact patch on stderr, whoever asked
+  for it: its state, who requested it, when, and when it finished. `--json` carries it as `latest_validation` in
+  `fix_patch`, and every fix validation now carries `requested_by` and `finished_at` (absent on validations recorded
+  before the update). Older CLIs ignore these fields and keep working.
+- Generated client models now include standalone fix validation requests and results.
+
+- `earnie fixes patch` and `earnie fixes open-pr` now fix a package no manifest line declares, because
+  another package brings it in: the patch pins its version in the manifest of its tree, in
+  `dependencyManagement` of a `pom.xml` or in `overrides` of a `package.json` that has a
+  `package-lock.json` beside it. `earnie fixes plan` shows `pin in <manifest>` under `Where` for such a
+  package, and `earnie fixes patch` names each pin on stderr, since a pin changes the version every
+  package of that tree gets. `--json` carries `kind`, `manifests` and `manifest_count` on a plan item's
+  `patch`, and `pins` on `fix_patch`. Older CLIs ignore these fields and keep working.
+- `earnie fixes open-pr --package purl@version` (repeatable) asks Earnie to open a pull request (GitHub) or
+  merge request (GitLab) in the Project's repository with the fix plan's upgrades and the regenerated lockfiles; Earnie never merges
+  it. The command records the request and returns: the request opens in the background. It prints a
+  request id (or takes `--request-id`) so a retry is applied once, names the packages another unfinished
+  pull request already holds, and explains in plain words when the Project cannot get one (no repository
+  connection, an unsupported provider, a connection that cannot write) or no package can be written into
+  a manifest. Needs the `fixes:write` permission. `--json` carries the request under `fix_pull_request`.
+- `earnie fixes prs` lists the pull or merge requests Earnie was asked to open for the Project: state,
+  packages, number (`#N` on GitHub, `!N` on GitLab) and link, why one failed, what happened to each lockfile, and whether one can be opened now.
+  `--json` carries the answer under `fix_pull_requests`.
+- `earnie fixes patch` writes the fix plan's upgrades into the manifests of the Project's scanned source
+  (`package.json`, `requirements.txt`, `pom.xml`, `go.mod`) and prints one git diff on stdout, so
+  `earnie fixes patch --group ready | git apply` applies it in a checkout. Pick packages with
+  `--package purl@version` (repeatable) or a plan group with `--group ready|check_first|not_assessed`.
+  Packages it cannot change and the lockfile each edited manifest still needs refreshed are listed on
+  stderr; the exit status is 1 when nothing could be written. `--json` carries the patch under `fix_patch`.
+- `earnie fixes plan` prints each package's first declaring manifest (`Where`, as `path:line`) and the
+  strongest verdict your policies give it today (`Policy`), under a header row in each group. `--json`
+  carries `declared_in`, `policy` and `patch` on each item. Older CLIs ignore these fields and keep working.
+- The API client models read `purls` and `component_count` on each row of the findings files listing:
+  the component purls of the file's findings and how many there are. Older CLIs ignore these fields and
+  keep working.
+- The API client models read the upstream license and copyright evidence of a scanned component,
+  and `content_scope`, which says whether a sample's content is its whole file or only its range.
+  Older CLIs ignore these fields and keep working.
+- The client models read MCP servers found in code: `name` and `transport` are now optional, and
+  `role`, `command`, `placeholder` and `expressions` are new. Older CLIs read an unnamed server as
+  an empty name and keep working.
+- The client models read the route of a `prompt_flow` AI usage finding (`flow`, `flow_truncated`,
+  `source`, `sink`) and its `cwe_primary`. Older CLIs ignore these fields and keep working.
+- The API client models read `source_fallback` on a component's Remediation answer: set when SCANOSS
+  had no answer for the source repository a code match names and scored the package published from it
+  (`served_purl`, `message`). No command prints it yet.
+- `earnie vulnerabilities list` prints a RELATION column: `direct`, or `transitive (N)` with the depth
+  of the shortest path, as the dependency graph of the Project's source scan places the package; the
+  cell is empty when the graph does not name it. `--relation direct|transitive` keeps only those rows,
+  and `--json` carries each row's `dependency` (relation, depth, dev, the direct dependencies it
+  arrives through). Older CLIs ignore the field and keep working.
+- `earnie vulnerabilities provenance --item <purl>@<version>#<CVE>` says why one vulnerability row is in the
+  Project and where to act on it: its origins, how the dependency graph places it, the scanned files it
+  matched (whole file or snippet, with the match percent and the matched lines) and the manifests that
+  declare it, with the line. `--json` carries the API's document. Needs the `findings:read` permission.
+  The client models read the new `kind`, `match_percent` and `declared_in` fields; older CLIs ignore them.
+- `earnie fixes plan` says what to change in each vulnerable package of the Project: one recommendation per
+  package from SCANOSS Remediation Intelligence and the advisories, with the open advisories it clears, what
+  to check before merging and the group it belongs to (ready to change, change then check, needs a person,
+  not assessed, no change needed). `--purl` and `--version` narrow it to one package. `--json` carries the
+  plan under `fix_plan`. Read-only; needs the `findings:read` permission.
+- `earnie licenses list` measures each license against the Project's distribution license, when it has one:
+  it marks an incompatible license `(incompatible)` and ends with the count of components incompatible with it.
+  `--format json` carries `distribution_license`, `osadl_incompatible` and each license's `osadl_verdict`.
+
+### Changed
+
+- On servers with vulnerability reachability enabled, OSS folder scans can request Go dependency
+  sources and `vendor/modules.txt` beside a `go.mod`. Exclusions still apply and `*_test.go` is
+  omitted from these additional files. Existing clients follow the server’s upload plan.
+
+- The CLI and its container image build with Go 1.27.5 (was 1.27.4), which fixes GO-2026-7052,
+  GO-2026-7051, GO-2026-7049, GO-2026-7039, GO-2026-7038 and GO-2026-7037 in the standard library.
+  No behaviour change.
+
+### Fixed
+
+- Downloadable binaries now use the same Go dependencies as the CLI container, even when the server workspace overrides a dependency.
+
 ## [0.15.0] - 2026-12-11
 
 ### Added
