@@ -6,6 +6,13 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.16.3] - 2026-12-22
+
+### Changed
+
+- On updated servers, a project scanned before vulnerability reachability was available gets its verdicts without a new
+  scan, so the verdicts in `earnie vulnerabilities list --json` can fill in over hours after an upgrade. No CLI change.
+
 ## [0.16.2] - 2026-12-21
 
 ### Changed
