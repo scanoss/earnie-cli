@@ -6,6 +6,15 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.16.4] - 2026-12-22
+
+### Changed
+
+- On updated servers, a module that a Go project's `go.sum` holds and its `go.mod` does not list is marked as a dev
+  dependency, or is no longer listed when `go.sum` has no content hash for it. `earnie vulnerabilities provenance`
+  and `earnie vulnerabilities list --json` show the mark, and a policy that skips dev dependencies skips these too.
+  SBOM exports still include them by default. No CLI change.
+
 ## [0.16.3] - 2026-12-22
 
 ### Changed
