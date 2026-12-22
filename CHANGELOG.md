@@ -6,6 +6,15 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.16.5] - 2026-12-22
+
+### Changed
+
+- On updated servers, a module that only the Go toolchain names, and that no `go.mod` or `go.sum` of the project
+  explains, is marked as a dev dependency, or is no longer listed when Go would refuse to build it. In a Go workspace
+  nothing is left out for a missing content hash: those modules are marked as dev dependencies. SBOM exports still
+  include the marked ones by default. No CLI change.
+
 ## [0.16.4] - 2026-12-22
 
 ### Changed
