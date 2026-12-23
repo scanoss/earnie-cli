@@ -6,10 +6,21 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-23
+
+### Changed
+
+- `earnie vulnerabilities list` no longer lists the CVEs of a component whose code matches were all dismissed, unless a
+  manifest or an imported SBOM also brings it. Reopening a match lists them again. Needs an updated server.
+
 ## [0.19.0] - 2026-12-23
 
 ### Added
 
+- `earnie cra` works CRA Article 14 reporting from the terminal: `list` the report cases and the exposures that may be
+  reportable, `show` a case, its draft packages and the text to paste into ENISA's platform, `decide` (confirm, dismiss,
+  close, reopen), `answer` the report fields, set the `product` profile and record a `step` (a filed submission, a
+  measure or a notice to users). CRA reporting is a preview: a server that does not have it answers `not_found`.
 - `earnie policy baseline --import-batch <id>` proposes one policy baseline for every project of a bulk import, and
   `--apply` creates its policies once and has the import attach them to each project, those already created and those
   still to come. It takes the place of `--project` and needs an organization-wide key. Needs an updated server.
