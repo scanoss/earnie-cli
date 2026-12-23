@@ -66,7 +66,9 @@ the clone, so check out with `fetch-depth: 0`; the GitLab template sets
 `GIT_DEPTH: 0` itself. A shallow clone without the base exits 8 with
 `shallow_clone` and names the setting. Outside a CI `earnie scan ci` exits 8;
 use `earnie scan path` or `earnie scan diff --base <ref>` there. Both accept
-`args` for `earnie scan`.
+`args` for `earnie scan`, and `version`, the version of your software the scan
+is of: it is passed as `--version`. In GitHub Actions a tag build can pass its
+tag with `version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}`.
 
 ## Sign in from CI without a stored key
 

@@ -6,6 +6,56 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-22
+
+### Added
+
+- `earnie export missing [--project <id-or-slug>]` lists the completed scans no export was made from, newest first, in
+  one Project or in every Project the key can read, and how many there are. `--limit` and `--cursor` page it. Prints one
+  `export_missing` document under `--json`. It changes nothing and exits 0 whatever it finds. Needs `scans:read` and an
+  updated server.
+- `earnie group list` shows the organization's project groups, with how many projects each holds and how many have
+  none. `earnie group create`, `rename` and `delete` change them, and `earnie project set-group <project> <group>`
+  moves a project to a group, or out of its group with `--none`. The changes need `organization:write`, which no API
+  key and no CLI sign-in holds yet: until then, change groups in the web app. Needs an updated server.
+- `earnie project list` and `project show` report `group_id` in JSON for a project in a group.
+- `earnie scan path`, `earnie scan diff` and `earnie scan ci` take `--version`, the version of your software the scan is
+  of. `earnie scan set-version <scan-id> <version>` corrects it later and `--clear` removes it; the scan's audit trail
+  keeps the version before the change. The GitHub Action and the GitLab component take the same value as `version`.
+  `earnie scan status` and `earnie scan list` show it, as `version` in `--json`, null when the scan has none. Needs an
+  updated server: an older one ignores `--version`, and the command warns about it.
+- `earnie vulnerabilities list` and `earnie fixes plan` say `dev only` when only development dependencies reach the
+  package. `earnie vulnerabilities provenance` now uses the same words instead of `development only`.
+- `earnie vulnerabilities list --hide-dev` leaves those packages out. It needs an updated server; an older one lists
+  them all.
+- On updated servers, `earnie scan diff <scan-id>` lists the packages a scan added, removed, upgraded and downgraded
+  since the previous completed scan of the same project on the same ref, or since the scan `--against <scan-id>` names.
+  It uploads nothing and exits 0 whatever it finds. `--json` carries the answer in `dependency_diff`. Needs the
+  `scans:read` permission. `earnie scan diff --base <ref>` still scans the files changed in Git.
+- `earnie project history [--project <id-or-slug>] [--period 30d|90d|365d] [--interval day|week]`: how many findings
+  appeared and went away per day or week, for each domain the key can see, in one Project or, without `--project`, in
+  every active Project the key can read. Scans that changed what Earnie looks at (a first scan, a scanner turned on, a
+  first full scan, other scan settings) are listed apart and their findings are not counted as new. A stretch nothing
+  was measured in is null, never zero. Prints one `project_history` document under `--json`. Needs `scans:read` and an
+  updated server.
+- `earnie project history` also shows how many findings wait for a decision, by how long ago they were first seen, and
+  the median days to a decision per severity over the period (`project_history.decision_timing` under `--json`).
+- `earnie project actions [--project <id-or-slug>]`: how much each page of the console asks someone to do, in one Project
+  or, without `--project`, in the organization: advisories with no decision, components to review, license blocks,
+  approval requests, fixes ready to apply, blocked Projects and CRA report cases. The numbers are the ones the console
+  shows beside its pages. `!` marks something that blocks or is late, and `unknown` (null under `--json`, never zero) a
+  page the key cannot read or a Project never scanned. Prints one `project_actions` document under `--json`. Needs
+  `scans:read` and an updated server.
+- `earnie findings list|show --json` carry `first_seen_at`, when a scan first found the finding.
+- `earnie findings list|export --top N`: the N open source code matches most likely to be genuine, most likely first.
+  `--order likelihood_desc` ranks every match, and `--order` also takes `updated_desc` and `path_asc`. The ranking
+  pages by cursor: `next_cursor` in `finding_list`, `--cursor` to continue, `--all` to follow. Needs an updated server;
+  on an older one the command stops with `server_too_old`.
+- `earnie findings show` prints how likely a match is to be genuine (0 to 100) and where that comes from: the whole
+  file matched, or the snippet classifier read it. `--json` carries it as `match_likelihood` (`score`, `source`), and
+  `findings export --file-format csv` adds `likelihood` and `likelihood_source` as the last two columns. A snippet the
+  classifier has not read says `not scored`, has a null `score`, and comes last in the ranking.
+
 ## [0.16.5] - 2026-12-22
 
 ### Changed

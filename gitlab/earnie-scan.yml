@@ -6,6 +6,9 @@ spec:
     args:
       default: ci
       description: Arguments to earnie scan; ci diffs a merge request against its base and scans the whole tree in other pipelines.
+    version:
+      default: ""
+      description: Version of your software this scan is of, such as 1.4.0. Leave it empty for a scan without a version.
     oidc:
       type: boolean
       default: false
@@ -24,12 +27,13 @@ spec:
 earnie-scan:
   stage: $[[ inputs.stage ]]
   image:
-    name: ghcr.io/scanoss/earnie-cli:0.16.5
+    name: ghcr.io/scanoss/earnie-cli:0.17.0
     entrypoint: [""]
   # earnie scan ci diffs against the merge request's base, which a shallow
   # clone may not hold.
   variables:
     GIT_DEPTH: "0"
+    EARNIE_SCAN_VERSION: $[[ inputs.version ]]
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
@@ -49,4 +53,4 @@ earnie-scan:
           earnie auth login --oidc
         fi
       fi
-    - earnie scan $[[ inputs.args ]]
+    - 'earnie scan $[[ inputs.args ]] ${EARNIE_SCAN_VERSION:+--version "$EARNIE_SCAN_VERSION"}'
