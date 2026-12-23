@@ -6,6 +6,19 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.2] - 2026-12-23
+
+### Changed
+
+- `earnie vulnerabilities list` marks the CVEs of a component that only snippet matches brought in as
+  `unconfirmed: similar code` and leaves them out of the counts. `--status unconfirmed` lists them, and
+  `earnie vulnerabilities decide` confirms or discards one. Needs an updated server.
+
+### Fixed
+
+- The component list keeps a CVE confirmed once the project has a statement about it, as the finding list does. Needs an
+  updated server.
+
 ## [0.19.1] - 2026-12-23
 
 ### Changed

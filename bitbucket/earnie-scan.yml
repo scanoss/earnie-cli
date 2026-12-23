@@ -39,7 +39,7 @@ definitions:
               -e BITBUCKET_COMMIT -e BITBUCKET_BRANCH \
               -e BITBUCKET_PR_ID -e BITBUCKET_PR_DESTINATION_BRANCH \
               -e EARNIE_OIDC -e EARNIE_ID_TOKEN \
-              ghcr.io/scanoss/earnie-cli:0.19.1 \
+              ghcr.io/scanoss/earnie-cli:0.19.2 \
               sh -c '
                 git config --global --add safe.directory /work
                 if [ "$EARNIE_OIDC" = "true" ] && [ -n "$EARNIE_ID_TOKEN" ]; then
