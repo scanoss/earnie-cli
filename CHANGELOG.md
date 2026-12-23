@@ -6,6 +6,14 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-23
+
+### Fixed
+
+- `earnie scan staged` and the pre-commit hook create a Self-check when the CLI is signed in with SSO. The server
+  recorded them as Scans of the Project, and `earnie scan staged` stopped with `self_check_not_found`. Needs an updated
+  server.
+
 ## [0.17.0] - 2026-12-22
 
 ### Added
@@ -26,6 +34,8 @@ its release notes.
   updated server: an older one ignores `--version`, and the command warns about it.
 - `earnie vulnerabilities list` and `earnie fixes plan` say `dev only` when only development dependencies reach the
   package. `earnie vulnerabilities provenance` now uses the same words instead of `development only`.
+- `earnie vulnerabilities list` says how long the advisories with no decision have waited, in four ranges, and since when
+  the oldest one waits (`waiting` under `--json`, null from a server that does not send it). Needs an updated server.
 - `earnie vulnerabilities list --hide-dev` leaves those packages out. It needs an updated server; an older one lists
   them all.
 - On updated servers, `earnie scan diff <scan-id>` lists the packages a scan added, removed, upgraded and downgraded
