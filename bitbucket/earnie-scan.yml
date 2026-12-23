@@ -1,0 +1,62 @@
+# Earnie in Bitbucket Pipelines.
+#
+# Copy this into bitbucket-pipelines.yml, or include it as a step. It runs on
+# every pull request and on a push to the default branch; `earnie scan ci`
+# diffs a pull request against its destination branch and scans the whole tree
+# otherwise.
+#
+# Repository variables to set (Repository settings → Repository variables):
+#   EARNIE_API_URL   your Earnie instance, such as https://earnie.example.com
+#   EARNIE_API_KEY   an Earnie API key, unless you sign in with OIDC below
+#
+# To sign in with the pipeline's own identity instead of a stored key, open
+# Repository settings → OpenID Connect and add a CI trust rule in Earnie of
+# provider `bitbucket_pipelines` with the Identity provider URL as its issuer,
+# the Audience as its audience, and the repository's uuid (in braces) as its
+# repository_uuid condition. Then set the EARNIE_OIDC variable to "true".
+#
+# A pull request scan diffs against the destination branch, which Pipelines'
+# default shallow clone may not hold: `clone: depth: full` is what makes it
+# available, and is why it is set here rather than left to the default.
+
+image: atlassian/default-image:4
+
+definitions:
+  steps:
+    - step: &earnie-scan
+        name: Earnie scan
+        clone:
+          depth: full
+        oidc: true
+        script:
+          - |
+            # Passed by name, so the token never shows in the runner's process list.
+            export EARNIE_ID_TOKEN="$BITBUCKET_STEP_OIDC_TOKEN"
+            docker run --rm \
+              -v "$BITBUCKET_CLONE_DIR:/work" -w /work \
+              -e EARNIE_API_URL -e EARNIE_API_KEY \
+              -e BITBUCKET_BUILD_NUMBER -e BITBUCKET_REPO_FULL_NAME -e BITBUCKET_REPO_UUID \
+              -e BITBUCKET_COMMIT -e BITBUCKET_BRANCH \
+              -e BITBUCKET_PR_ID -e BITBUCKET_PR_DESTINATION_BRANCH \
+              -e EARNIE_OIDC -e EARNIE_ID_TOKEN \
+              ghcr.io/scanoss/earnie-cli:0.18.0 \
+              sh -c '
+                git config --global --add safe.directory /work
+                if [ "$EARNIE_OIDC" = "true" ] && [ -n "$EARNIE_ID_TOKEN" ]; then
+                  unset EARNIE_API_KEY
+                  earnie auth login --oidc
+                fi
+                earnie scan ci
+              '
+        services:
+          - docker
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *earnie-scan
+  # Pipelines cannot name the default branch generically: rename main if
+  # yours is another.
+  branches:
+    main:
+      - step: *earnie-scan

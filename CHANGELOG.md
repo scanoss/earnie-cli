@@ -6,6 +6,21 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-23
+
+### Added
+
+- `earnie scan ci` recognises Bitbucket Pipelines. A pull request scan diffs against its
+  destination branch, so the step needs `clone: depth: full`; each release publishes a ready
+  step as `bitbucket/earnie-scan.yml` in this repository.
+- `earnie auth login --oidc` signs a Bitbucket Pipelines step in with the token the step passes
+  in `EARNIE_ID_TOKEN`, against a trust rule of provider `bitbucket_pipelines`.
+
+### Dependencies
+
+- Updated `charm.land/bubbletea` to 2.4.1, `oapi-codegen/runtime` to 1.10.0, `tidwall/sjson` to 1.2.12,
+  `tidwall/gjson` to 1.21.2 and `zalando/go-keyring` to 0.2.9. No behaviour change.
+
 ## [0.17.1] - 2026-12-23
 
 ### Fixed
