@@ -59,14 +59,21 @@ include:
   - remote: https://raw.githubusercontent.com/scanoss/earnie-cli/vX.Y.Z/gitlab/earnie-scan.yml
 ```
 
-Both run `earnie scan ci`. In a pull or merge request pipeline it scans the
+In Bitbucket Pipelines, set `EARNIE_API_KEY` (secured) and `EARNIE_API_URL` as
+repository variables and copy the step from
+<https://github.com/scanoss/earnie-cli/blob/vX.Y.Z/bitbucket/earnie-scan.yml>
+into `bitbucket-pipelines.yml`. Pipelines cannot include a remote file, and it
+cannot name the default branch generically, so rename `main` there if yours is
+another.
+
+All three run `earnie scan ci`. In a pull or merge request pipeline it scans the
 changes against the base the pipeline names; in any other pipeline it scans the
 whole tree. `--base <ref>` replaces the base. The diff needs the base commit in
 the clone, so check out with `fetch-depth: 0`; the GitLab template sets
-`GIT_DEPTH: 0` itself. A shallow clone without the base exits 8 with
+`GIT_DEPTH: 0` and the Bitbucket step `clone: depth: full` itself. A shallow clone without the base exits 8 with
 `shallow_clone` and names the setting. Outside a CI `earnie scan ci` exits 8;
-use `earnie scan path` or `earnie scan diff --base <ref>` there. Both accept
-`args` for `earnie scan`, and `version`, the version of your software the scan
+use `earnie scan path` or `earnie scan diff --base <ref>` there. The action
+and the GitLab template accept `args` for `earnie scan`, and `version`, the version of your software the scan
 is of: it is passed as `--version`. In GitHub Actions a tag build can pass its
 tag with `version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}`.
 
@@ -78,7 +85,8 @@ job's OIDC token for a short-lived Earnie key (15 minutes by default, 60 at
 most) held by a service account, and stores it where `--api-key-stdin` would.
 An Admin sets this up once in Settings > Service accounts: enable CI token
 exchange, then add a trust rule naming the repository and ref (GitHub Actions)
-or project path and ref (GitLab) that may sign in as that service account. The
+or project path and ref (GitLab), or the repository uuid (Bitbucket Pipelines),
+that may sign in as that service account. The
 key carries the service account's scopes and Projects.
 
 On GitHub Actions, grant the job `id-token: write` and leave `api-key` out; the
@@ -115,6 +123,12 @@ earnie-scan:
       aud: https://earnie.example.com
 ```
 
+On Bitbucket Pipelines, the trust rule's issuer and audience are the Identity
+provider URL and Audience under Repository settings > OpenID Connect, and its
+`repository_uuid` condition is the repository's uuid in braces. Set the
+`EARNIE_OIDC` repository variable to `true`: the step already sets
+`oidc: true` and passes `BITBUCKET_STEP_OIDC_TOKEN` in as `EARNIE_ID_TOKEN`.
+
 From any other CI, or a script, put the ID token in an environment variable and
 name it: `earnie auth login --oidc --oidc-token-env MY_CI_TOKEN`. The token is
 never a flag value. `--oidc-audience` overrides the audience, which defaults to
@@ -123,7 +137,7 @@ the service account, `key_id`, `expires_at`, `trust_rule_id` and platform, never
 the key.
 
 If a later command meets the expired key, GitHub Actions signs in again once on
-its own. GitLab gives a job one ID token and an exchange uses it up, so run the
+its own. GitLab gives a job, and Bitbucket a step, one ID token and an exchange uses it up, so run the
 exchange again in a new job or raise the trust rule's token TTL. Failures exit
 4 (the token was refused or already used), 5 (CI token exchange is disabled), 6
 (Earnie or the issuer is unreachable; retry) or 8 (the CI environment or flags

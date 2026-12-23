@@ -6,6 +6,26 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
+### Added
+
+- `earnie policy baseline --import-batch <id>` proposes one policy baseline for every project of a bulk import, and
+  `--apply` creates its policies once and has the import attach them to each project, those already created and those
+  still to come. It takes the place of `--project` and needs an organization-wide key. Needs an updated server.
+- `earnie policy baseline --new-project` proposes the policies a project should start with before it exists. Create the
+  project, then apply the same answers to it. Needs an organization-wide key and an updated server.
+- `earnie integrations list --provider bitbucket` and `earnie integrations connect bitbucket`
+  now accept Bitbucket beside GitHub and GitLab.
+
+### Changed
+
+- `earnie fixes plan` lists an upgrade Earnie cannot write into a manifest under "Needs a person" and says why in
+  its notes. It is no longer under "Ready to change" or "Change, then check", and `--group ready|check_first` no
+  longer counts it. Needs an updated server.
+- Project groups are a preview. `earnie group` answers `not_found` on an updated server unless its deployment turns on
+  the `project-groups` preview.
+
 ## [0.18.0] - 2026-12-23
 
 ### Added
@@ -15,6 +35,8 @@ its release notes.
   step as `bitbucket/earnie-scan.yml` in this repository.
 - `earnie auth login --oidc` signs a Bitbucket Pipelines step in with the token the step passes
   in `EARNIE_ID_TOKEN`, against a trust rule of provider `bitbucket_pipelines`.
+- A repository whose remote is on `bitbucket.org` is matched to its Earnie Project, like GitHub
+  and GitLab remotes.
 
 ### Dependencies
 
