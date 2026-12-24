@@ -6,6 +6,14 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.5] - 2026-12-24
+
+### Changed
+
+- `earnie vulnerabilities list` says `vulnerable function not found` on a CVE of similar code when every copied file was
+  compared with the fix and none has a function the fix changed. The CVE stays unconfirmed. The JSON output has it as
+  `not_found` in `copied_code.state`. Needs an updated server.
+
 ## [0.19.4] - 2026-12-24
 
 ### Fixed
