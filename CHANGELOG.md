@@ -6,6 +6,14 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.3] - 2026-12-24
+
+### Changed
+
+- `earnie vulnerabilities list` says what the code copied into the project has: the flaw of the CVE, its fix or part of
+  it. A CVE whose vulnerable code was found is no longer unconfirmed, so it is counted and policies read it. The JSON
+  output has the functions compared in `copied_code`. For C, C++ and Go. Needs an updated server.
+
 ## [0.19.2] - 2026-12-23
 
 ### Changed
