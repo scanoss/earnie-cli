@@ -6,6 +6,16 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.7] - 2026-12-24
+
+### Changed
+
+- `copied_code` of `earnie vulnerabilities list` also covers Python, Java, JavaScript, TypeScript, Rust, Ruby and C#.
+  Needs an updated server.
+- `earnie vulnerabilities list` gives a reachability verdict to a CVE whose vulnerable code was copied into the project:
+  reachable with the call path when an entry point of the project leads to it, else unknown with the reason. It said
+  `not_analyzed`. Needs an updated server.
+
 ## [0.19.6] - 2026-12-24
 
 ### Changed
