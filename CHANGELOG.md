@@ -6,6 +6,13 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.4] - 2026-12-24
+
+### Fixed
+
+- The JSON output of a scan that read part of the codebase, such as the changes of a pull request, no longer says that
+  it looks like a different codebase: `codebase_divergence` is null. Needs an updated server.
+
 ## [0.19.3] - 2026-12-24
 
 ### Changed
