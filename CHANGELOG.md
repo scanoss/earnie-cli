@@ -6,6 +6,19 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.6] - 2026-12-24
+
+### Changed
+
+- `earnie vulnerabilities list` includes a CVE that no advisory lists for the version of the component when the copied
+  code has its flaw. It names the project the code comes from when the component carries a copy of it, such as zlib
+  inside a database: `copied_code.origin_purl` in the JSON output. Needs an updated server.
+
+### Fixed
+
+- `earnie licenses list` includes the components matched in files that did not change since an earlier scan. It listed
+  only those in files the latest scan found changed. Needs an updated server.
+
 ## [0.19.5] - 2026-12-24
 
 ### Changed
