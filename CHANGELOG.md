@@ -6,6 +6,21 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.8] - 2026-12-25
+
+### Changed
+
+- `earnie findings` no longer calls cryptography in a C or C++ function `unreachable` when no known call reaches it
+  but it may still run, through a function pointer for example: it is `unknown` with reason `unresolved_dispatch`.
+  Needs an updated server.
+
+### Fixed
+
+- `copied_code` of `earnie vulnerabilities list` was missing for projects without C or C++ files. Needs an updated
+  server.
+- `reachability` of `earnie vulnerabilities list` was `not_analyzed` with reason `phase_failed` for projects with
+  dependencies of six or more ecosystems. Needs an updated server.
+
 ## [0.19.7] - 2026-12-24
 
 ### Changed
