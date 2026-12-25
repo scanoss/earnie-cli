@@ -6,6 +6,14 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.9] - 2026-12-25
+
+### Fixed
+
+- `earnie vulnerabilities list` confirms a CVE when the project has several copies of the same code and only some have
+  the fix. A fixed copy hid the vulnerable one. `copied_code.functions` keeps the state of each copy. Needs an updated
+  server.
+
 ## [0.19.8] - 2026-12-25
 
 ### Changed
