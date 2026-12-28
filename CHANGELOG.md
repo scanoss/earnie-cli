@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-28
+
+### Added
+
+- `findings show` says when an elliptic-curve key has no size from the scanner and the size comes from its curve: `Key size: 192 bits, derived from the curve secp192r1 (the scanner reported none)`. `--format json` carries it as `derived_key_size`, apart from the size the scanner reported. Requires an updated server.
+
 ## [0.25.0] - 2026-12-28
 
 ### Added
