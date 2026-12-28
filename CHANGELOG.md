@@ -6,6 +6,16 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-28
+
+### Added
+
+- `project import` imports a connected repository and requests its first scan. `scan start` scans a project’s bound repository. Both require personal OAuth sign-in with `auth login --sso`.
+- `scan config get` and `scan config update` read and change organization or project settings, including project auto-scan on merge. These commands require a server with the corresponding MCP tools.
+- Administrators signed in with OAuth can inspect GitHub attachment alerts,
+  explicitly choose formats and retry blocked tags with `release sharing`.
+  Sharing is disabled by default and requires an updated server.
+
 ## [0.23.0] - 2026-12-28
 
 ### Added
