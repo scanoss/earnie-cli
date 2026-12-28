@@ -6,6 +6,14 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-28
+
+### Added
+
+- With an updated server, use `export --package supplier-assessment`
+  with `--scan <id>` or `--release <tag>`
+  to download SBOMs, VEX, vulnerability and license reports, and SHA-256 checksums.
+
 ## [0.20.1] - 2026-12-28
 
 ### Fixed
@@ -19,6 +27,7 @@ its release notes.
 
 - Fix pull request JSON includes a failure code and relevant path, package or diagnostic when available on an updated server. Text output keeps the original message.
 - Compare the frozen inventories of two tags with `release compare <from> <to>`.
+- `findings reopen <id> --expected-version <version>` reopens a single finding. Use `findings reopen --bulk --project <project> <id> ...` to reopen selected OSS and inventory dependency findings.
 - Use `release create <tag>` to pin a Git commit and capture evidence. Check
   its status with `release get <tag>` or browse tags with `release list`.
   Requires an updated server.
