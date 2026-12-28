@@ -6,6 +6,13 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-28
+
+### Added
+
+- `findings resolve` records one decision on up to 1000 findings of a project, named by id or selected with `--purl`, `--purl-prefix`, `--path-glob` or `--min-not-a-match-probability`. It counts the selection first and shows the count and a sample. A selection by filter is pinned: the server decides only the findings that were counted and changes nothing if the set moved. On a terminal it asks before deciding; in scripts, CI or `--format json` it needs `--yes`, and `--dry-run` only counts. Requires an updated server. A decision named by id is recorded against each finding's own component for OSS and dependency verbs, so the component list and the SBOM reflect it; crypto and AI decisions stay on the file.
+- `findings show` and `findings list` show the decision on a finding that is not open.
+
 ## [0.24.0] - 2026-12-28
 
 ### Added
