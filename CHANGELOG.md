@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.19.10] - 2026-12-28
+
+### Fixed
+
+- `auth logout` now asks the server to revoke the SSO session before deleting the local credential. Local logout still succeeds if the server is unreachable or does not support revocation.
+
 ## [0.19.9] - 2026-12-25
 
 ### Fixed
