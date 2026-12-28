@@ -6,6 +6,32 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-28
+
+### Added
+
+- Fix pull request JSON includes a failure code and relevant path, package or diagnostic when available on an updated server. Text output keeps the original message.
+- Compare the frozen inventories of two tags with `release compare <from> <to>`.
+- Use `release create <tag>` to pin a Git commit and capture evidence. Check
+  its status with `release get <tag>` or browse tags with `release list`.
+  Requires an updated server.
+- `export --include-finding-notes` creates a fresh CycloneDX or SPDX snapshot
+  with all component notes, authors and dates. Requires `findings:read`.
+  Default exports skip snapshots containing notes.
+- `export list --include-finding-notes` includes annotated snapshots in
+  project and organization history. By default, `--latest` and regular
+  listings skip them. JSON rows report `include_finding_notes`.
+
+### Changed
+
+- The project snapshot list now excludes annotated exports by default, so
+  older CLI versions also skip them when reusing an existing document.
+
+### Fixed
+
+- With an updated server, `findings facets` groups Google Vertex AI under `google`
+  and reports `voyageai`, `nvidia` and `fireworks` as distinct AI vendors.
+
 ## [0.19.10] - 2026-12-28
 
 ### Fixed
