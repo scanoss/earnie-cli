@@ -6,6 +6,13 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-28
+
+### Fixed
+
+- Failed scans report invalid scan settings and unsupported SPDX versions through
+  `error_code` and `error_message` on updated servers.
+
 ## [0.20.0] - 2026-12-28
 
 ### Added
