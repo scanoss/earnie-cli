@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-28
+
+### Added
+
+- `auth applications list` shows this CLI’s SSO connection. `auth applications revoke <client-id>` ends only this session, preserving consent and other devices. Requires an updated server.
+
 ## [0.22.0] - 2026-12-28
 
 ### Added
