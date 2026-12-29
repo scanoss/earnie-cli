@@ -6,6 +6,13 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-29
+
+### Changed
+
+- A member restricted to some projects is refused notifications and integrations, and policies and custom licences are read-only for them. A project write that the member's project role allows but that the CLI cannot carry now says so: project roles apply in the web console only in this version. These are server messages and need an updated server.
+- `release sharing` help now says what the server has always required: a person signed in with OAuth who holds `projects:write` and `scans:write` on the project, not only an administrator.
+
 ## [0.26.0] - 2026-12-28
 
 ### Added
