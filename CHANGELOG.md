@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.28.1] - 2026-12-29
+
+### Changed
+
+- Changing which projects a member reaches (`member access add|remove|replace|copy`, `member add`, `team create|edit|delete`) no longer signs that member out of the CLI, the console or MCP, and no longer revokes their personal API keys. Their next request already reads the new projects, so a project they lost answers not found at once and no one signs in again. The `--dry-run` effect no longer reports a sign-in. Removing a member still ends their sessions and keys. A scan, import or other work a person queued keeps running after they sign out, and stops only if they are removed, lose the permission or lose the project. These are server behaviours and need an updated server; no CLI release is needed on its own.
+
 ## [0.28.0] - 2026-12-29
 
 ### Added
