@@ -6,6 +6,13 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-29
+
+### Added
+
+- `cra list` and `cra show --stage early_warning` carry the EU Vulnerability Database id of the CVE when the SCANOSS API has one: `euvd_id` on each exposure's `vulnerability`, and the EUVD ID row (glossary v20) of the early warning draft, marked as coming from the API until someone answers it. An answer you type wins, and clearing it brings the API value back. Requires an updated server; with an API that does not send the id yet, nothing changes.
+- `findings resolve --decision intended_use --reason "..."` records real cryptography that your own code uses on purpose. It closes the finding in the queue and keeps it in the CBOM, but policies still evaluate it, so a weak algorithm can still warn or block. `--expires 2027-06-30` (a date, which ends at the close of that day in UTC, or an RFC 3339 time) returns the finding to the queue after that day. It works on first-party cryptography only; cryptography inside a dependency and other kinds of finding are refused. `findings show` and `findings list` say "until <date>" for a decision that has an end. Requires an updated server.
+
 ## [0.27.1] - 2026-12-29
 
 ### Changed
