@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-29
+
+### Added
+
+- `findings list`, `findings export` and `findings resolve` take `--own-repository` for the open matches of a project against its own repository: the repository the project is bound to, whether the scan names it as a `pkg:github/...` (or GitLab, Bitbucket) component or as a `pkg:golang/<host>/...` module, ignoring case and version. Other repositories of the same organisation and forks of the project's repository are not its own. It needs `--project`, and with `findings resolve --decision mark_original` it is a filter on its own, so `findings resolve --project reach --own-repository --decision mark_original --reason "Own repository" --yes` marks them all (`--dry-run` counts first), with the same preview, digest and audit event as any other bulk decision. Each row of `findings list --output json` says `own_repository`. Marking from the command line records the decisions only; the Scan Configuration rule that keeps them closed on later scans is saved by the console's suggestion. One resolve decides at most 1,000 findings: a filter that matches more is refused with nothing changed, and the message now says how to split it (`--purl` for one component at a time, or `--path-glob`) and to repeat until the dry run counts 0. Requires an updated server.
+
 ## [0.28.1] - 2026-12-29
 
 ### Changed
