@@ -6,6 +6,13 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-29
+
+### Added
+
+- `member add`, `member list` and `member access show|add|remove|replace|copy` add a member with the projects and Teams they start with, list members (`--no-projects` keeps those who reach none) and change which projects one or several members reach, all or nothing. `team list|show|create|edit|delete` manages Teams, and `service-account access show|replace` chooses a service account's projects. Names are accepted as emails, project names or slugs and ids, with repeated `--project NAME[=viewer|operator]`, `--project-group` and `--team` flags; a name that matches two things is refused with both listed. `--dry-run` shows the effect on each member and writes nothing. When a change restricts the first member, shared Slack, Microsoft channel and webhook destinations start receiving only the projects chosen for them, so the command stops and names them until you choose with `--destination NAME=all|none|PROJECT_ID,PROJECT_ID` or keep everything with `--authorize-all-destinations`. Requires an updated server with project access administration turned on.
+- `auth login --sso --project-access` also allows the sign-in to change project access. Only an organization Admin signed in with their own account can; an API key never can.
+
 ## [0.26.1] - 2026-12-29
 
 ### Changed
