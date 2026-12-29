@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.27.1] - 2026-12-29
+
+### Changed
+
+- `findings list --state open` no longer lists cryptography found inside a dependency. It cannot be decided, so it is not work, and counting it made the open total read as a backlog. `--state inventory` lists exactly those findings; without `--state` every finding is still listed. The same applies to `findings facets`. Requires an updated server.
+
 ## [0.27.0] - 2026-12-29
 
 ### Added
