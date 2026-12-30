@@ -6,6 +6,16 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-30
+
+### Added
+
+- `export` takes `--language` (`en`, `ja`, `zh-CN`, `fr`, `de` or `ko`) for `report-html`, `report-xlsx` and `report-pdf`: the report is written in that language and kept as its own file beside the English one. Without it the report is written in your language in Settings, or the organization's language for an API key. Component names, licence and CVE ids, file paths and what people wrote stay as they are. `report-csv` is always English, headers and cells, so a language other than `en` with it, with a compliance package or with a machine format (CycloneDX, SPDX, VEX, SARIF, notice) is refused with the code `report_language_not_applicable` before anything is made; use `report-xlsx` for a spreadsheet in your language. `--output json` carries `language` when `--language` was given, and the file name ends in the language (`earnie-billing-report-default-ja.pdf`). Requires an updated server.
+
+### Changed
+
+- The help of `organization language` says the language also covers the reports no person asked for. The command and its output do not change.
+
 ## [0.30.1] - 2026-12-30
 
 ### Changed
