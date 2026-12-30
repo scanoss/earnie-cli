@@ -6,11 +6,21 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.29.1] - 2026-12-30
+
+### Changed
+
+- The crypto migration reason is also answered as a stable code. A crypto finding's `migration` carries `reason_code` and `reason_params` beside `reason`, and the dependency and scan migration summaries carry `reason_details` (each reason with its `code` and `params`), so a client can say the reason in its own language. `reason` stays the English sentence and does not change, and a reason that matches no known sentence has no code. Archiving or purging the default project is now refused with the code `default_project_protected` (status 422) instead of `invalid_input`; the message is the same. These are server behaviours and the generated client gains optional fields only; no CLI release is needed on its own.
+
 ## [0.29.0] - 2026-12-29
 
 ### Added
 
 - `findings list`, `findings export` and `findings resolve` take `--own-repository` for the open matches of a project against its own repository: the repository the project is bound to, whether the scan names it as a `pkg:github/...` (or GitLab, Bitbucket) component or as a `pkg:golang/<host>/...` module, ignoring case and version. Other repositories of the same organisation and forks of the project's repository are not its own. It needs `--project`, and with `findings resolve --decision mark_original` it is a filter on its own, so `findings resolve --project reach --own-repository --decision mark_original --reason "Own repository" --yes` marks them all (`--dry-run` counts first), with the same preview, digest and audit event as any other bulk decision. Each row of `findings list --output json` says `own_repository`. Marking from the command line records the decisions only; the Scan Configuration rule that keeps them closed on later scans is saved by the console's suggestion. One resolve decides at most 1,000 findings: a filter that matches more is refused with nothing changed, and the message now says how to split it (`--purl` for one component at a time, or `--path-glob`) and to repeat until the dry run counts 0. Requires an updated server.
+
+### Changed
+
+- A decision on a finding is final when it is made. `findings resolve` (one finding, several ids, or a selection) by an Operator or by an API key that holds `findings:write` is recorded confirmed at once, as an Admin's always was: nothing waits in `pending_review` and nobody confirms it afterwards. Who may decide does not change. To correct a decision, run `findings reopen`: it returns the finding to the queue and clears the gate effect the decision applied, and the history keeps the reopen. `findings show` and `findings list` report the resolution status `confirmed`. The confirm, promote and revert routes that old scripts may call still answer (confirm is a harmless no-op, revert and promote refuse a decision that is not pending and name the replacement). Requires an updated server; no CLI release is needed on its own.
 
 ## [0.28.1] - 2026-12-29
 
