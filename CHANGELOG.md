@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-30
+
+### Added
+
+- `organization language` prints the language the organization's Slack, Teams and webhook messages are written in (`en` unless an Admin chose another in the console, under Settings, Language). It is read-only: the setting is changed in the console or over REST by a signed-in Admin, since no API key or CLI sign-in can hold `organization:write`. `--output json` carries `organization_language` with the tag and its English name. Requires an updated server.
+
 ## [0.29.1] - 2026-12-30
 
 ### Changed
