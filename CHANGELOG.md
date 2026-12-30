@@ -6,6 +6,12 @@ its release notes.
 
 ## [Unreleased]
 
+## [0.30.1] - 2026-12-30
+
+### Changed
+
+- The help of `organization language` says the language also covers the comments and checks the server posts on pull and merge requests. The command and its output do not change, and the server behaviour needs no new CLI, so no CLI release is needed on its own.
+
 ## [0.30.0] - 2026-12-30
 
 ### Added
